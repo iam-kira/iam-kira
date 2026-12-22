@@ -53,8 +53,8 @@ Things I ship and use myself.
 
 ## Open Source 🌱
 Upstream contributions to projects I use — found by running their test suites and builds on
-Windows, rather than by browsing issue trackers. Twenty pull requests and nineteen issues
-across twenty-three organisations so far.
+Windows, rather than by browsing issue trackers. Five merged pull requests, more in review,
+and bug reports across twenty-three organisations — many already fixed upstream.
 
 **Merged**
 
@@ -64,20 +64,19 @@ across twenty-three organisations so far.
 | [pylint](https://github.com/pylint-dev/pylint) · 5.7k⭐ | [#11360](https://github.com/pylint-dev/pylint/pull/11360) — a functional test fails on any Windows checkout without symlink privilege, because git writes the link out as a text file and pylint lints the path string |
 | [DSPy](https://github.com/stanfordnlp/dspy) · 38.2k⭐ | [#10410](https://github.com/stanfordnlp/dspy/pull/10410) — alias-collision test skipped when symlink creation is unavailable |
 | [tox](https://github.com/tox-dev/tox) · 3.9k⭐ | [#4078](https://github.com/tox-dev/tox/pull/4078) — three wheel-build tests mock a POSIX venv by symlinking `bin/python`; the layout is POSIX-only regardless of privilege |
+| [transformers-ci](https://github.com/huggingface/transformers-ci) · Hugging Face | [#126](https://github.com/huggingface/transformers-ci/pull/126) — their PR security gate aborted on any fork PR touching a `.py` file with an ANSI escape byte; it only runs for outside contributors, so maintainers could never see it |
 
 **In review**
 
 | Project | Contribution |
 | --- | --- |
-| [transformers](https://github.com/huggingface/transformers) · 166k⭐ | [#48543](https://github.com/huggingface/transformers/pull/48543) — skip the symlinked hub-cache test where symlinks are unavailable · **approved**; merge blocked by a bug in their CI gate, fixed in the row below |
-| [marimo](https://github.com/marimo-team/marimo) · 22.9k⭐ | [#10638](https://github.com/marimo-team/marimo/pull/10638) — made the command-mode shortcut configurable; the root cause was an override path that silently made *every* hotkey undisableable |
+| [transformers](https://github.com/huggingface/transformers) · 166k⭐ | [#48543](https://github.com/huggingface/transformers/pull/48543) — skip the symlinked hub-cache test where symlinks are unavailable · **approved**; merge was blocked by a bug in their CI gate, since fixed and merged (transformers-ci #126, above) |
 | [langflow](https://github.com/langflow-ai/langflow) · 155k⭐ | [#15103](https://github.com/langflow-ai/langflow/pull/15103) — symlink path-containment tests |
 | [LangChain](https://github.com/langchain-ai/langchain) · 147k⭐ | [#40405](https://github.com/langchain-ai/langchain/pull/40405) — three prompt-loading symlink tests |
-| [CrewAI](https://github.com/crewAIInc/crewAI) · 58.8k⭐ | [#7432](https://github.com/crewAIInc/crewAI/pull/7432) — two path-containment security tests |
 | [datasets](https://github.com/huggingface/datasets) · 22.0k⭐ | [#8628](https://github.com/huggingface/datasets/pull/8628) — tar-symlink extraction test |
 | [jupyter-server](https://github.com/jupyter-server/jupyter_server) · 568⭐ | [#1706](https://github.com/jupyter-server/jupyter_server/pull/1706) — contents-manager symlink tests |
-| [transformers-ci](https://github.com/huggingface/transformers-ci) | [#126](https://github.com/huggingface/transformers-ci/pull/126) — Hugging Face's PR security gate aborted on any fork PR touching a `.py` file with an ANSI escape byte; it only runs for outside contributors, so maintainers could never see it |
-| [claude-code-action](https://github.com/anthropics/claude-code-action) · 8.9k⭐ | [#1858](https://github.com/anthropics/claude-code-action/pull/1858) — reject a line number of 0 in the inline-comment server · [#1859](https://github.com/anthropics/claude-code-action/pull/1859) — remove 167 lines of dead code left by the v1.0 refactor · [#1857](https://github.com/anthropics/claude-code-action/pull/1857) — docs |
+| [claude-code-action](https://github.com/anthropics/claude-code-action) · 8.9k⭐ | [#1858](https://github.com/anthropics/claude-code-action/pull/1858) — reject a line number of 0 in the inline-comment server · [#1859](https://github.com/anthropics/claude-code-action/pull/1859) — remove 167 lines of dead code left by the v1.0 refactor |
+| [claude-agent-sdk-python](https://github.com/anthropics/claude-agent-sdk-python) · Anthropic | [#1311](https://github.com/anthropics/claude-agent-sdk-python/pull/1311) — treat `allowed_tools=None` as unset instead of crashing deep in the transport · [#1312](https://github.com/anthropics/claude-agent-sdk-python/pull/1312) — fix store tests that error on pytest 9 |
 
 **Reported, fixed upstream** — bugs I found and wrote up; the fix landed as someone else's patch.
 
@@ -89,25 +88,28 @@ across twenty-three organisations so far.
 | [MLflow](https://github.com/mlflow/mlflow) · 28.1k⭐ | [#25641](https://github.com/mlflow/mlflow/issues/25641) — `mlflow-skinny` built a wheel containing zero Python files on a Windows checkout, and exited 0 | [#25713](https://github.com/mlflow/mlflow/pull/25713) |
 | [Gradio](https://github.com/gradio-app/gradio) · 43.6k⭐ | [#13801](https://github.com/gradio-app/gradio/issues/13801) — `gradio skills add` crashed halfway through with `WinError 1314`, leaving a half-installed state | [#13803](https://github.com/gradio-app/gradio/pull/13803) |
 | [OpenAI Agents SDK](https://github.com/openai/openai-agents-python) · 29.6k⭐ | [#4852](https://github.com/openai/openai-agents-python/issues/4852) — sandbox tar extraction plus twelve sandbox tests | [#4853](https://github.com/openai/openai-agents-python/pull/4853) and follow-ups |
+| [LiteLLM](https://github.com/BerriAI/litellm) · 59.2k⭐ | [#40046](https://github.com/BerriAI/litellm/issues/40046) — five Windows failures: symlink privilege, hardcoded POSIX quoting, and a POSIX-only file mode | [#58896](https://github.com/BerriAI/litellm/pull/58896) |
+| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) · 24.4k⭐ | [#3408](https://github.com/modelcontextprotocol/python-sdk/issues/3408) — path-security test needs elevation; independently reproduced | [#3609](https://github.com/modelcontextprotocol/python-sdk/pull/3609) |
+| [ADK Python](https://github.com/google/adk-python) · 21.6k⭐ | [#7029](https://github.com/google/adk-python/issues/7029) — a repo check script misses added files on Windows under `jj` and `hg` | [#7046](https://github.com/google/adk-python/pull/7046) |
 
 **Reported, open**
 
 | Project | Report |
 | --- | --- |
 | [mem0](https://github.com/mem0ai/mem0) · 65.7k⭐ | [#7393](https://github.com/mem0ai/mem0/issues/7393) — plugin-bundle symlink test fails on Windows; independently reproduced by another contributor |
-| [LiteLLM](https://github.com/BerriAI/litellm) · 59.2k⭐ | [#40046](https://github.com/BerriAI/litellm/issues/40046) — five Windows failures: symlink privilege, hardcoded POSIX quoting, and a POSIX-only file mode |
 | [PyTorch Lightning](https://github.com/Lightning-AI/pytorch-lightning) · 31.4k⭐ | [#21932](https://github.com/Lightning-AI/pytorch-lightning/issues/21932) — `test_tensorboard_with_symlink`; they had already fixed the product side and left the test side alone |
-| [MCP Python SDK](https://github.com/modelcontextprotocol/python-sdk) · 24.4k⭐ | [#3408](https://github.com/modelcontextprotocol/python-sdk/issues/3408) — path-security test needs elevation; independently reproduced by another contributor |
-| [ADK Python](https://github.com/google/adk-python) · 21.6k⭐ | [#7029](https://github.com/google/adk-python/issues/7029) — a repo check script misses added files on Windows under `jj` and `hg` |
-| [Anthropic SDK](https://github.com/anthropics/anthropic-sdk-python) · 3.9k⭐ | [#1915](https://github.com/anthropics/anthropic-sdk-python/issues/1915) — three tests create symlinks without the `needs_symlinks` marker the repo already defines |
 
-Five pull requests were closed without merging, which is its own kind of signal. pylint
+Some pull requests were closed without merging, which is its own kind of signal. pylint
 [#11381](https://github.com/pylint-dev/pylint/pull/11381) and
 [#11382](https://github.com/pylint-dev/pylint/pull/11382) and OpenAI
 [#4871](https://github.com/openai/openai-agents-python/pull/4871) were real bugs that
 maintainers had already fixed in parallel PRs; mem0
-[#7388](https://github.com/mem0ai/mem0/pull/7388) was auto-closed by a gate bot that only
-reviews PRs attached to an already-agreed issue; and I withdrew wandb
+[#7388](https://github.com/mem0ai/mem0/pull/7388) and CrewAI
+[#7432](https://github.com/crewAIInc/crewAI/pull/7432) were auto-closed by gate bots that only
+review PRs attached to an already-agreed issue; marimo
+[#10638](https://github.com/marimo-team/marimo/pull/10638), a configurability feature, was
+declined; claude-code-action [#1857](https://github.com/anthropics/claude-code-action/pull/1857)
+(a docs fix) was superseded when the maintainers rewrote that page; and I withdrew wandb
 [#12726](https://github.com/wandb/wandb/issues/12726) myself after finding the file it
 described had been deleted upstream — I had filed it against a stale checkout.
 
